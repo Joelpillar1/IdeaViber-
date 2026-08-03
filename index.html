@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#131211]">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        ['fetch', 'FormData', 'Request', 'Response', 'Headers'].forEach(function(prop) {
+          try {
+            if (prop in window) {
+              var val = window[prop];
+              Object.defineProperty(window, prop, {
+                value: val,
+                writable: true,
+                configurable: true,
+                enumerable: true
+              });
+            }
+          } catch (e) {}
+        });
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ideaviber — Vibe Blueprints, Tech Stacks & MRR Vault</title>
+    
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+              serif: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+              heading: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              anthropic: {
+                bg: '#131211',
+                surface: '#1c1a17',
+                elevated: '#26231e',
+                border: '#2e2a25',
+                borderHover: '#423c35',
+                terracotta: '#da684a',
+                terracottaHover: '#f0785a',
+                amber: '#e58e38',
+                sand: '#f4efe6',
+                muted: '#9e988f',
+                subtle: '#6e6860',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  <body class="bg-[#131211] text-[#f4efe6] antialiased selection:bg-[#da684a] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

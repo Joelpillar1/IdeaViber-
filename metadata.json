@@ -1,0 +1,8 @@
+{
+  "name": "ideaviber",
+  "description": "The ultimate minimalist blueprint vault for indie builders, mobile & SaaS founders. Discover trending ideas, tech stacks, AI prompts, vibe-code feasibility scores, and battle-tested marketing strategies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
