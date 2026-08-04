@@ -457,7 +457,7 @@ export const ValidationProofScreenshots: React.FC<ValidationProofScreenshotsProp
                 </span>
               </div>
               <h5 className="text-xs font-bold text-[#f4efe6] leading-snug">
-                "If someone creates an AI-driven {ideaTitle} with clean boilerplate code, I'll switch immediately."
+                "If someone creates an AI-driven {ideaTitle} with clean architecture and fast UX, I'll switch immediately."
               </h5>
               <p className="text-[11px] text-[#9e988f] leading-relaxed">
                 "The current market options have awful UX. High demand for a modern stack built on Express + Gemini API that launches in 48 hours."

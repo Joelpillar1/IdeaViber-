@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-[#131211]">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <script>
@@ -17,6 +17,20 @@
             }
           } catch (e) {}
         });
+
+        // Initialize Theme early
+        try {
+          var savedTheme = localStorage.getItem('ideaviber_theme');
+          if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
@@ -31,6 +45,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {

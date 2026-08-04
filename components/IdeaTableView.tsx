@@ -189,7 +189,7 @@ const IdeaTableView: React.FC<IdeaTableViewProps> = ({ ideas, isLoading }) => {
                   <td className="py-4 px-4 text-[#f4efe6] font-mono text-xs whitespace-nowrap">
                     <div className="flex items-center gap-1">
                       <Clock className="w-3 h-3 text-[#9e988f]" />
-                      {idea.timeToMVP}
+                      {idea.timeToMVP} ({idea.validationData?.deploymentTimeMinutes || 15}m setup)
                     </div>
                   </td>
 
@@ -219,7 +219,7 @@ const IdeaTableView: React.FC<IdeaTableViewProps> = ({ ideas, isLoading }) => {
                       <Link
                         to={`/idea/${idea.id}`}
                         onClick={handleStarterKitClick}
-                        className="py-1 px-3 rounded-lg bg-[#da684a] hover:bg-[#f0785a] text-white font-semibold text-xs transition"
+                        className="btn-gradient-pill py-1.5 px-3 text-xs font-semibold"
                       >
                         View Blueprint
                       </Link>

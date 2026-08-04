@@ -169,16 +169,16 @@ const MarketValidationPage: React.FC = () => {
             <button
               onClick={() => handleAnalyzeNiche()}
               disabled={isAnalyzing || !searchQuery.trim()}
-              className="bg-[#e58e38] hover:bg-[#d47d2a] disabled:opacity-50 text-[#131211] text-xs sm:text-sm font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 shrink-0 shadow-md"
+              className="btn-gradient-pill text-xs sm:text-sm py-3 px-6 flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
             >
               {isAnalyzing ? (
                 <>
-                  <Sparkles className="w-4 h-4 animate-spin text-[#131211]" />
+                  <Sparkles className="w-4 h-4 animate-spin text-white" />
                   <span>Scanning Market Signals...</span>
                 </>
               ) : (
                 <>
-                  <BarChart3 className="w-4 h-4" />
+                  <BarChart3 className="w-4 h-4 text-white" />
                   <span>Analyze Demand</span>
                 </>
               )}
@@ -366,7 +366,7 @@ const MarketValidationPage: React.FC = () => {
         {isLoading ? (
           <SkeletonGrid count={3} />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
             {validatedKits.map((idea) => (
               <IdeaCard key={idea.id} idea={idea} />
             ))}

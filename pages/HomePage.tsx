@@ -7,7 +7,7 @@ import IdeaTableView from '../components/IdeaTableView';
 import { SkeletonGrid } from '../components/IdeaCardSkeleton';
 import TrendingNowScroll from '../components/TrendingNowScroll';
 import ExclusiveScroll from '../components/ExclusiveScroll';
-import VibeGeneratorModal from '../components/VibeGeneratorModal';
+import OpenSourceReposSection from '../components/OpenSourceReposSection';
 import AuthModal from '../components/AuthModal';
 import {
   Search,
@@ -40,7 +40,6 @@ const HomePage: React.FC = () => {
   const [aiOnlyFilter, setAiOnlyFilter] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [sortBy, setSortBy] = useState<'trending' | 'mrr' | 'vibe'>('trending');
-  const [isGeneratorOpen, setGeneratorOpen] = useState(false);
   const [isAuthModalOpen, setAuthModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isFilterLoading, setIsFilterLoading] = useState(false);
@@ -140,15 +139,15 @@ const HomePage: React.FC = () => {
   }, [allIdeas, selectedCategory, selectedDifficulty, validatedOnlyFilter, killerOnlyFilter, aiOnlyFilter, searchQuery, sortBy]);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* Hero Section - Frameless Minimalist Centered Layout */}
-      <section className="relative text-center py-10 sm:py-16 px-4 flex flex-col items-center justify-center space-y-6 max-w-4xl mx-auto">
+      <section className="relative text-center py-4 sm:py-8 px-4 flex flex-col items-center justify-center space-y-4 sm:space-y-5 max-w-4xl mx-auto">
         
-        {/* Top Logo / Brand Badge */}
-        <div className="inline-flex items-center gap-2 text-[#da684a] font-mono text-xs sm:text-sm font-semibold tracking-wide bg-[#131211] border border-[#2e2a25] px-3.5 py-1.5 rounded-full shadow-inner">
-          <Star className="w-4 h-4 fill-[#da684a] text-[#da684a]" />
-          <span className="text-[#f4efe6]">IdeaVibe</span>
+        {/* Top Hero Badge */}
+        <div className="inline-flex items-center gap-2 text-[#da684a] font-mono text-xs font-semibold tracking-wide bg-[#26231e] border border-[#da684a]/30 px-3.5 py-1.5 rounded-full shadow-sm">
+          <Zap className="w-3.5 h-3.5 text-[#da684a] fill-[#da684a]" />
+          <span className="text-[#f4efe6]">Verified Startup Vault</span>
         </div>
 
         {/* Headline */}
@@ -189,9 +188,9 @@ const HomePage: React.FC = () => {
               const el = document.getElementById('ideas');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="w-full bg-[#f4efe6] hover:bg-white text-[#131211] font-mono font-bold text-xs sm:text-sm py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-lg active:scale-[0.99] cursor-pointer"
+            className="w-full btn-gradient-pill text-xs sm:text-sm py-3.5 px-6 flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Search className="w-4 h-4 text-[#131211]" />
+            <Search className="w-4 h-4 text-white" />
             <span>Search Blueprints</span>
           </button>
         </div>
@@ -203,6 +202,13 @@ const HomePage: React.FC = () => {
             className="hover:text-[#f4efe6] transition border-b border-transparent hover:border-[#e58e38]"
           >
             Featured Blueprints
+          </a>
+          <span>·</span>
+          <a
+            href="#open-source"
+            className="hover:text-[#f4efe6] transition border-b border-transparent hover:border-[#da684a] font-bold text-[#f4efe6]"
+          >
+            Open Source Repos
           </a>
           <span>·</span>
           <a
@@ -220,13 +226,6 @@ const HomePage: React.FC = () => {
           >
             High MRR
           </a>
-          <span>·</span>
-          <button
-            onClick={scrollToIdeas}
-            className="hover:text-[#f4efe6] transition border-b border-transparent hover:border-[#da684a] cursor-pointer"
-          >
-            Execution Vault
-          </button>
         </div>
 
       </section>
@@ -235,9 +234,12 @@ const HomePage: React.FC = () => {
       <TrendingNowScroll ideas={allIdeas} isLoading={isLoading} />
 
       {/* TOP EXCLUSIVE BLUEPRINTS SCROLL SECTION */}
-      <div id="exclusive-scroll">
+      <div id="exclusive-scroll" className="-mt-2 sm:-mt-3">
         <ExclusiveScroll ideas={allIdeas} isLoading={isLoading} />
       </div>
+
+      {/* OPEN SOURCE REPOSITORIES & STARTUP IDEAS SECTION */}
+      <OpenSourceReposSection />
 
 
 
@@ -284,7 +286,7 @@ const HomePage: React.FC = () => {
           
           {/* Top Row: Categories */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 px-1 scrollbar-none">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -428,15 +430,19 @@ const HomePage: React.FC = () => {
               Try searching for broader keywords or use our AI Generator to craft a custom blueprint for your concept.
             </p>
             <button
-              onClick={() => setGeneratorOpen(true)}
-              className="px-4 py-2 bg-[#da684a] hover:bg-[#f0785a] text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5"
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCategory('All Categories');
+                setComplexityFilter('All');
+                setAiOnlyFilter(false);
+              }}
+              className="btn-gradient-pill px-5 py-2.5 text-xs inline-flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-              <span>Generate Blueprint with AI</span>
+              <span>Reset All Filters</span>
             </button>
           </div>
         ) : viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
             {filteredIdeas.map((idea) => (
               <IdeaCard key={idea.id} idea={idea} />
             ))}
@@ -447,33 +453,7 @@ const HomePage: React.FC = () => {
 
       </section>
 
-      {/* Vibe Code Matrix Explanation */}
-      <section className="bg-[#1c1a17] border border-[#2e2a25] rounded-3xl p-8 sm:p-10 relative overflow-hidden">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-1.5 bg-[#e58e38]/10 text-[#e58e38] border border-[#e58e38]/20 px-3 py-1 rounded-full text-xs font-mono font-bold">
-            <Zap className="w-3.5 h-3.5 fill-current" />
-            The Vibe Code Matrix
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-serif text-[#f4efe6] tracking-tight">
-            How do we score Vibe Feasibility?
-          </h2>
-          <p className="text-xs sm:text-sm text-[#9e988f] leading-relaxed">
-            An app gets a <strong>90%+ Vibe Score</strong> if 80%+ of its functional code, backend routing, and UI design can be generated directly by Cursor or Claude using modern TypeScript stack primitives (Expo, Express, Gemini API, Supabase, Tailwind).
-          </p>
-          <div className="pt-2 flex items-center gap-4">
-            <button
-              onClick={() => setGeneratorOpen(true)}
-              className="bg-[#f4efe6] hover:bg-white text-[#131211] text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-md"
-            >
-              <span>Test Your Idea's Vibe Score</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
       {/* Modals */}
-      <VibeGeneratorModal isOpen={isGeneratorOpen} onClose={() => setGeneratorOpen(false)} />
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setAuthModalOpen(false)} />
 
     </div>

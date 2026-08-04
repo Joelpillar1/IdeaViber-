@@ -46,11 +46,11 @@ export const ExclusiveScroll: React.FC<ExclusiveScrollProps> = ({ ideas, isLoadi
           <div className="h-6 w-48 bg-[#26231e] rounded-md animate-pulse" />
           <div className="h-6 w-20 bg-[#26231e] rounded-md animate-pulse" />
         </div>
-        <div className="flex gap-4 overflow-x-hidden py-2">
+        <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-x-auto flex gap-[1px] shadow-xl scrollbar-none py-0">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="w-[280px] sm:w-[320px] shrink-0 h-[220px] bg-[#1c1a17] border border-[#2e2a25] rounded-2xl p-5 space-y-4 animate-pulse"
+              className="w-[280px] sm:w-[320px] shrink-0 h-[220px] bg-[#1c1a17] p-5 space-y-4 animate-pulse"
             >
               <div className="h-4 w-20 bg-[#26231e] rounded-full" />
               <div className="h-5 w-4/5 bg-[#26231e] rounded-md" />
@@ -66,7 +66,7 @@ export const ExclusiveScroll: React.FC<ExclusiveScrollProps> = ({ ideas, isLoadi
   if (exclusiveIdeas.length === 0) return null;
 
   return (
-    <section className="space-y-4 py-2">
+    <section className="space-y-3 pt-1 pb-0">
       {/* Header with Title and Scroll Controls */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
@@ -107,7 +107,7 @@ export const ExclusiveScroll: React.FC<ExclusiveScrollProps> = ({ ideas, isLoadi
       {/* Horizontal Scroll Track */}
       <div
         ref={scrollContainerRef}
-        className="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+        className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-x-auto flex gap-[1px] shadow-xl scrollbar-none scroll-smooth snap-x snap-mandatory"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {exclusiveIdeas.map((idea) => {
@@ -117,7 +117,7 @@ export const ExclusiveScroll: React.FC<ExclusiveScrollProps> = ({ ideas, isLoadi
             <Link
               key={idea.id}
               to={`/idea/${idea.id}`}
-              className="group relative w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#1c1a17] hover:bg-[#23201c] border border-[#2e2a25] hover:border-[#3d3730] rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
+              className="group relative w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#1c1a17] hover:bg-[#221f1b] p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
             >
               {/* Category Row */}
               <div className="flex items-center justify-between gap-2 mb-3">

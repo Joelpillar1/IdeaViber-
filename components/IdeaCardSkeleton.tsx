@@ -6,7 +6,7 @@ import React from 'react';
  */
 export const IdeaCardSkeleton: React.FC = () => {
   return (
-    <div className="bg-[#1c1a17] rounded-2xl border border-[#2e2a25] flex flex-col justify-between overflow-hidden shadow-md animate-pulse">
+    <div className="bg-[#1c1a17] flex flex-col justify-between overflow-hidden animate-pulse h-full">
       {/* Top Section */}
       <div className="p-4 sm:p-5 pb-3 sm:pb-4 space-y-4">
         
@@ -172,7 +172,7 @@ export const IdeaTableRowSkeleton: React.FC = () => {
  */
 export const SkeletonGrid: React.FC<{ count?: number }> = ({ count = 6 }) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-lg">
       {Array.from({ length: count }).map((_, index) => (
         <IdeaCardSkeleton key={index} />
       ))}

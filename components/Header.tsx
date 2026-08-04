@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useTheme } from '../hooks/useTheme';
 import AuthModal from './AuthModal';
-import VibeGeneratorModal from './VibeGeneratorModal';
-import { Sparkles, Bookmark, Zap, Compass, User as UserIcon, CheckCircle2, Menu, X, ShieldCheck } from 'lucide-react';
+import { Bookmark, Compass, User as UserIcon, CheckCircle2, Menu, X, ShieldCheck, Sun, Moon } from 'lucide-react';
 
 const Header: React.FC = () => {
   const { isAuthenticated, user, logout, savedIdeaIds } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [isAuthModalOpen, setAuthModalOpen] = useState(false);
-  const [isGeneratorOpen, setGeneratorOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
   return (
     <>
-      <header className="bg-[#131211]/95 text-[#f4efe6] border-b border-[#2e2a25] sticky top-0 z-40 backdrop-blur-md">
+      <header className="bg-[#131211]/95 text-[#f4efe6] border-b border-[#2e2a25] sticky top-0 z-40 backdrop-blur-md transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-3">
             
@@ -36,12 +36,18 @@ const Header: React.FC = () => {
 
             {/* Right Header Controls */}
             <div className="flex items-center gap-2">
+              {/* Theme Toggle Button */}
               <button
-                onClick={() => setGeneratorOpen(true)}
-                className="hidden sm:flex items-center gap-2 bg-[#da684a] hover:bg-[#f0785a] text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-all shadow-md shadow-[#da684a]/20 active:scale-95 shrink-0"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="p-2.5 rounded-xl bg-[#1c1a17] hover:bg-[#26231e] border border-[#2e2a25] text-[#f4efe6] transition-all flex items-center justify-center shrink-0 active:scale-95 shadow-sm"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                <span>Evaluate Any Idea</span>
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4 text-amber-400 animate-in spin-in-90 duration-300" />
+                ) : (
+                  <Moon className="w-4 h-4 text-indigo-600 animate-in spin-in-90 duration-300" />
+                )}
               </button>
 
               {isAuthenticated ? (
@@ -125,17 +131,6 @@ const Header: React.FC = () => {
                 </div>
               </Link>
 
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setGeneratorOpen(true);
-                }}
-                className="p-3 rounded-xl bg-[#26231e] text-[#da684a] border border-[#da684a]/30 flex items-center gap-2 text-xs font-semibold text-left"
-              >
-                <Zap className="w-4 h-4 text-[#da684a]" />
-                <span>AI Blueprint Generator Studio</span>
-              </button>
-
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
@@ -155,20 +150,23 @@ const Header: React.FC = () => {
                   </span>
                 )}
               </Link>
+
+              {/* Mobile Theme Toggle Row */}
+              <button
+                onClick={toggleTheme}
+                className="p-3 rounded-xl bg-[#131211] border border-[#2e2a25] flex items-center justify-between text-xs font-semibold text-[#f4efe6]"
+              >
+                <div className="flex items-center gap-2">
+                  {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+                  <span>Appearance: {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#26231e] border border-[#2e2a25] text-[#9e988f]">
+                  Toggle
+                </span>
+              </button>
             </div>
 
             <div className="pt-3 border-t border-[#2e2a25] flex flex-col gap-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setGeneratorOpen(true);
-                }}
-                className="w-full bg-[#da684a] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-md"
-              >
-                <Sparkles className="w-4 h-4 text-amber-200" />
-                <span>Evaluate Any Custom Idea</span>
-              </button>
-
               {isAuthenticated ? (
                 <div className="flex items-center justify-between p-3 bg-[#131211] rounded-xl border border-[#2e2a25]">
                   <div className="flex items-center gap-2">
@@ -203,7 +201,6 @@ const Header: React.FC = () => {
 
       {/* Modals */}
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setAuthModalOpen(false)} />
-      <VibeGeneratorModal isOpen={isGeneratorOpen} onClose={() => setGeneratorOpen(false)} />
     </>
   );
 };

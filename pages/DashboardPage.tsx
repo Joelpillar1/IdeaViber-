@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { INITIAL_IDEAS } from '../constants';
 import IdeaCard from '../components/IdeaCard';
 import { SkeletonGrid } from '../components/IdeaCardSkeleton';
-import VibeGeneratorModal from '../components/VibeGeneratorModal';
 import {
   Bookmark,
   Sparkles,
@@ -22,7 +21,6 @@ import {
 
 const DashboardPage: React.FC = () => {
   const { user, savedIdeaIds, customBlueprints } = useAuth();
-  const [isGeneratorOpen, setGeneratorOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'saved' | 'custom'>('saved');
   const [isLoading, setIsLoading] = useState(true);
 
@@ -60,13 +58,13 @@ const DashboardPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 relative z-10">
-          <button
-            onClick={() => setGeneratorOpen(true)}
-            className="bg-[#da684a] hover:bg-[#f0785a] text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-[#da684a]/20"
+          <Link
+            to="/"
+            className="btn-gradient-pill px-5 py-2.5 text-xs inline-flex items-center gap-2"
           >
-            <Sparkles className="w-4 h-4 text-amber-200" />
-            <span>Generate New Blueprint</span>
-          </button>
+            <span>Browse Blueprint Vault</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 
@@ -113,14 +111,14 @@ const DashboardPage: React.FC = () => {
               </p>
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#da684a] hover:bg-[#f0785a] text-white text-xs font-semibold rounded-xl transition"
+                className="btn-gradient-pill px-5 py-2.5 text-xs inline-flex items-center gap-1.5"
               >
                 <span>Browse Vault</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
               {savedIdeas.map((idea) => (
                 <IdeaCard key={idea.id} idea={idea} />
               ))}
@@ -132,22 +130,22 @@ const DashboardPage: React.FC = () => {
           {customBlueprints.length === 0 ? (
             <div className="bg-[#1c1a17] border border-[#2e2a25] rounded-3xl p-12 text-center space-y-4">
               <div className="w-12 h-12 bg-[#26231e] rounded-2xl flex items-center justify-center text-[#e58e38] mx-auto">
-                <Sparkles className="w-6 h-6" />
+                <FolderPlus className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#f4efe6]">No custom AI blueprints generated</h3>
+              <h3 className="text-lg font-bold text-[#f4efe6]">No custom blueprints saved</h3>
               <p className="text-xs text-[#9e988f] max-w-sm mx-auto">
-                Use our AI Blueprint Studio to evaluate any custom app idea or problem statement in 10 seconds.
+                Browse our curated vault of verified startup opportunities to add blueprints to your saved list.
               </p>
-              <button
-                onClick={() => setGeneratorOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#da684a] hover:bg-[#f0785a] text-white text-xs font-semibold rounded-xl transition"
+              <Link
+                to="/"
+                className="btn-gradient-pill px-5 py-2.5 text-xs inline-flex items-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                <span>Evaluate Any Custom Idea</span>
-              </button>
+                <span>Browse Vault</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
               {customBlueprints.map((idea) => (
                 <IdeaCard key={idea.id} idea={idea} />
               ))}
@@ -155,9 +153,6 @@ const DashboardPage: React.FC = () => {
           )}
         </div>
       )}
-
-      {/* Generator Modal */}
-      <VibeGeneratorModal isOpen={isGeneratorOpen} onClose={() => setGeneratorOpen(false)} />
 
     </div>
   );

@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
               IDEAVIBER
             </div>
             <p className="text-xs text-[#9e988f] leading-relaxed">
-              Execution-ready startup blueprints, validated starter kits, downloadable boilerplates, and marketing battleplans for indie builders.
+              Execution-ready startup blueprints, AI system prompts, and marketing battleplans for indie builders.
             </p>
             <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
@@ -26,23 +26,23 @@ const Footer: React.FC = () => {
 
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#f4efe6] font-bold mb-3">
-              App Categories
+              App Categories & Repos
             </h4>
             <ul className="space-y-2 text-xs">
+              <li><a href="#open-source" className="hover:text-[#da684a] text-[#f4efe6] font-bold transition">🔥 Open Source Repos</a></li>
               <li><a href="#ideas" className="hover:text-[#f4efe6] transition">Mobile Apps (iOS & Android)</a></li>
               <li><a href="#ideas" className="hover:text-[#f4efe6] transition">Micro-SaaS ($1k-$20k MRR)</a></li>
               <li><a href="#ideas" className="hover:text-[#f4efe6] transition">AI Productivity Tools</a></li>
               <li><a href="#ideas" className="hover:text-[#f4efe6] transition">Chrome Extensions</a></li>
-              <li><a href="#ideas" className="hover:text-[#f4efe6] transition">Developer Tools</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#f4efe6] font-bold mb-3">
-              Vibe Stacks & Kits
+              Vibe Stacks & Specs
             </h4>
             <ul className="space-y-2 text-xs">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#da684a]" /> Turnkey Code Boilerplates</li>
+              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#da684a]" /> AI System Prompts</li>
               <li className="flex items-center gap-1.5"><Terminal className="w-3.5 h-3.5 text-[#da684a]" /> Express + Gemini API</li>
               <li className="flex items-center gap-1.5"><Terminal className="w-3.5 h-3.5 text-[#da684a]" /> Cursor & Claude Spec Rules</li>
               <li className="flex items-center gap-1.5"><Terminal className="w-3.5 h-3.5 text-[#da684a]" /> Day 1-30 Marketing Scripts</li>
@@ -54,14 +54,14 @@ const Footer: React.FC = () => {
               Build & Launch
             </h4>
             <p className="text-xs text-[#9e988f] mb-3">
-              Stop overthinking. Pick a validated idea, copy the starter kit code, and launch your MVP in 48 hours.
+              Stop overthinking. Pick a validated idea, copy the prompt & spec code, and launch your MVP in 48 hours.
             </p>
           </div>
 
         </div>
 
         <div className="pt-8 border-t border-[#1c1a17] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#6e6860]">
-          <p>© {new Date().getFullYear()} ideaviber Studio. Human-designed startup execution vault.</p>
+          <p>© {new Date().getFullYear()} ideaviber.</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-[#f4efe6] transition">Privacy</a>
             <a href="#" className="hover:text-[#f4efe6] transition">Terms</a>

@@ -51,7 +51,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
   };
 
   return (
-    <div className="bg-[#1c1a17] rounded-2xl border border-[#2e2a25] hover:border-[#3d3730] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative">
+    <div className="bg-[#1c1a17] hover:bg-[#221f1b] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative h-full">
       
       {/* Top Section */}
       <div className="p-5 space-y-3.5">
@@ -103,7 +103,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
             </span>
           )}
           <span className="text-[10px] font-mono text-[#9e988f]">
-            • {idea.timeToMVP} MVP
+            • {idea.timeToMVP} ({idea.validationData?.deploymentTimeMinutes || 15}m setup)
           </span>
         </div>
 
@@ -147,7 +147,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         <Link
           to={`/idea/${idea.id}`}
           onClick={handleStarterKitClick}
-          className="py-1.5 px-3.5 rounded-lg bg-[#da684a] hover:bg-[#f0785a] text-white text-xs font-mono font-medium transition flex items-center gap-1"
+          className="btn-gradient-pill py-2 px-4 text-xs font-semibold flex items-center gap-1"
         >
           <span>View Blueprint</span>
         </Link>
