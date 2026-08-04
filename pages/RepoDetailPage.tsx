@@ -367,7 +367,7 @@ export const RepoDetailPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
+          <div className="bg-[#131211] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
             {otherRepos.map((otherRepo) => (
               <OpenSourceRepoCard key={otherRepo.id} repo={otherRepo} />
             ))}

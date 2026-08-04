@@ -442,7 +442,7 @@ const HomePage: React.FC = () => {
             </button>
           </div>
         ) : viewMode === 'grid' ? (
-          <div className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
+          <div className="bg-[#131211] border border-[#2e2a25] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] shadow-xl">
             {filteredIdeas.map((idea) => (
               <IdeaCard key={idea.id} idea={idea} />
             ))}

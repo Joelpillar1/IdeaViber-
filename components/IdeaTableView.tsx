@@ -129,7 +129,7 @@ const IdeaTableView: React.FC<IdeaTableViewProps> = ({ ideas, isLoading }) => {
 
                   {/* Estimated MRR */}
                   <td className="py-4 px-4 text-right font-mono font-bold text-[#e58e38] text-xs whitespace-nowrap">
-                    {idea.estimatedMRR.replace(/EST/gi, 'Potential')}
+                    {idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}
                   </td>
 
                   {/* Build Level */}

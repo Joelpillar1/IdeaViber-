@@ -316,7 +316,7 @@ const MarketValidationPage: React.FC = () => {
                   tagline: validationResult.demandProof,
                   category: 'B2B SaaS',
                   trendingScore: validationResult.validationScore,
-                  estimatedMRR: '$15,000/mo Potential',
+                  estimatedMRR: '$15,000/mo',
                   timeToMVP: '48 hours',
                   buildDifficulty: 'Easy',
                   canBuildWithAI: true,

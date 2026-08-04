@@ -169,7 +169,7 @@ const IdeaDetailPage: React.FC = () => {
           )}
 
           <span className="bg-[#26231e] text-[#e58e38] text-xs font-mono font-bold px-3 py-1 rounded-full border border-[#2e2a25]">
-            {idea.estimatedMRR.replace(/EST/gi, 'Potential')}
+            {idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}
           </span>
 
           {/* Build Difficulty Badge */}
@@ -564,7 +564,7 @@ const IdeaDetailPage: React.FC = () => {
 
                   <div className="p-5 bg-[#131211] rounded-2xl border border-[#2e2a25]">
                     <span className="text-xs font-mono text-[#9e988f] uppercase block mb-1.5">MRR Potential</span>
-                    <span className="text-base sm:text-lg font-bold text-emerald-400 font-mono">{idea.estimatedMRR.replace(/EST/gi, 'Potential')}</span>
+                    <span className="text-base sm:text-lg font-bold text-emerald-400 font-mono">{idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}</span>
                   </div>
                 </div>
 

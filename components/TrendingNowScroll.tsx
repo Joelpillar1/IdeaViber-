@@ -99,14 +99,14 @@ export const TrendingNowScroll: React.FC<TrendingNowScrollProps> = ({ ideas, isL
       {/* Horizontal Scroll Track */}
       <div
         ref={scrollContainerRef}
-        className="bg-[#2e2a25] border border-[#2e2a25] rounded-2xl overflow-x-auto flex gap-[1px] shadow-xl scrollbar-none scroll-smooth snap-x snap-mandatory"
+        className="bg-[#131211] border border-[#2e2a25] rounded-2xl overflow-x-auto flex gap-[1px] shadow-xl scrollbar-none scroll-smooth snap-x snap-mandatory"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {top10Ideas.map((idea, index) => (
           <Link
             key={idea.id}
             to={`/idea/${idea.id}`}
-            className="group relative w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#1c1a17] hover:bg-[#221f1b] p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
+            className="group relative w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#1c1a17] hover:bg-[#23201c] p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between hover:z-10 hover:shadow-md hover:shadow-black/20"
           >
             {/* Top Rank Badge & Category */}
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -142,7 +142,7 @@ export const TrendingNowScroll: React.FC<TrendingNowScrollProps> = ({ ideas, isL
                   Potential Revenue
                 </p>
                 <p className="text-xs font-bold text-[#f4efe6]">
-                  {idea.estimatedMRR.replace(/EST/gi, '')}
+                  {idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}
                 </p>
               </div>
 

@@ -51,7 +51,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
   };
 
   return (
-    <div className="bg-[#1c1a17] hover:bg-[#221f1b] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative h-full">
+    <div className="bg-[#1c1a17] hover:bg-[#23201c] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative h-full hover:z-10 hover:shadow-md hover:shadow-black/20">
       
       {/* Top Section */}
       <div className="p-5 space-y-3.5">
@@ -59,7 +59,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         {/* Category Row */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="bg-[#131211] text-[#9e988f] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25]">
+            <span className="bg-[#131211] text-[#9e988f] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25] group-hover:border-[#da684a]/30 transition-colors">
               {idea.category}
             </span>
           </div>
@@ -70,7 +70,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
             className={`p-1.5 rounded-lg border transition cursor-pointer ${
               isSaved
                 ? 'bg-[#da684a] border-[#da684a] text-white'
-                : 'bg-[#131211] border-[#2e2a25] text-[#9e988f] hover:text-[#f4efe6] hover:bg-[#26231e]'
+                : 'bg-[#131211] border-[#2e2a25] text-[#9e988f] hover:text-[#f4efe6] hover:bg-[#26231e] hover:border-[#da684a]/40'
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -80,7 +80,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         {/* Title */}
         <Link to={`/idea/${idea.id}`} className="block group-hover:text-[#da684a] transition-colors">
           <h3 className="text-base sm:text-lg font-bold text-[#f4efe6] leading-snug tracking-tight flex items-start justify-between gap-2 font-sans">
-            <span className="break-words">{idea.title}</span>
+            <span className="break-words line-clamp-2">{idea.title}</span>
             <ArrowUpRight className="w-4 h-4 text-[#9e988f] group-hover:text-[#da684a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-0.5" />
           </h3>
         </Link>
@@ -111,7 +111,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         <div className="pt-3 border-t border-[#2e2a25] grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <span className="text-[10px] text-[#9e988f] block uppercase tracking-wider">Potential</span>
-            <span className="font-bold text-[#f4efe6] text-xs">{idea.estimatedMRR.replace(/EST/gi, '')}</span>
+            <span className="font-bold text-[#f4efe6] text-xs">{idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}</span>
           </div>
           <div className="text-right">
             <span className="text-[10px] text-[#9e988f] block uppercase tracking-wider">Vibe Score</span>
@@ -147,7 +147,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         <Link
           to={`/idea/${idea.id}`}
           onClick={handleStarterKitClick}
-          className="btn-gradient-pill py-2 px-4 text-xs font-semibold flex items-center gap-1"
+          className="btn-gradient-pill py-2 px-4 text-xs font-semibold flex items-center gap-1 hover:shadow-md hover:shadow-[#da684a]/25 hover:scale-[1.02] transition-all duration-200"
         >
           <span>View Blueprint</span>
         </Link>

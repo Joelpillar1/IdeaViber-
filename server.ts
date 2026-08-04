@@ -280,7 +280,7 @@ Generate 2-3 high-potential monetizable startup ideas directly derived from what
 Input Idea: "${ideaText}"
 ${category ? `Preferred Category: "${category}"` : ''}
 
-Provide an exhaustive, realistic blueprint with actionable stack recommendations, a copy-paste AI system prompt for Cursor/Claude, starter boilerplate code snippet, and a step-by-step 0-to-1 marketing battleplan. Use "Potential" instead of "EST" in estimatedMRR (e.g. "$15,000/mo Potential").`;
+Provide an exhaustive, realistic blueprint with actionable stack recommendations, a copy-paste AI system prompt for Cursor/Claude, starter boilerplate code snippet, and a step-by-step 0-to-1 marketing battleplan. Use "Potential" instead of "EST" in estimatedMRR (e.g. "$15,000/mo").`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-3.6-flash',

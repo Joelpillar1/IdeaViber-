@@ -4,20 +4,6 @@
     <meta charset="UTF-8" />
     <script>
       (function() {
-        ['fetch', 'FormData', 'Request', 'Response', 'Headers'].forEach(function(prop) {
-          try {
-            if (prop in window) {
-              var val = window[prop];
-              Object.defineProperty(window, prop, {
-                value: val,
-                writable: true,
-                configurable: true,
-                enumerable: true
-              });
-            }
-          } catch (e) {}
-        });
-
         // Initialize Theme early
         try {
           var savedTheme = localStorage.getItem('ideaviber_theme');

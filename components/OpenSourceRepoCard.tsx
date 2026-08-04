@@ -49,7 +49,7 @@ export const OpenSourceRepoCard: React.FC<OpenSourceRepoCardProps> = ({ repo }) 
   };
 
   return (
-    <div className="bg-[#1c1a17] hover:bg-[#221f1b] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative h-full">
+    <div className="bg-[#1c1a17] hover:bg-[#23201c] transition-all duration-200 flex flex-col justify-between overflow-hidden group relative h-full hover:z-10 hover:shadow-md hover:shadow-black/20">
       
       {/* Top Section */}
       <div className="p-5 space-y-3.5">
@@ -57,12 +57,12 @@ export const OpenSourceRepoCard: React.FC<OpenSourceRepoCardProps> = ({ repo }) 
         {/* Category & Star Badge Row */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="bg-[#131211] text-[#9e988f] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25]">
+            <span className="bg-[#131211] text-[#9e988f] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25] group-hover:border-[#da684a]/30 transition-colors">
               {repo.category}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-[#131211] text-[#f4efe6] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25]">
+          <div className="flex items-center gap-1 bg-[#131211] text-[#f4efe6] text-[11px] font-mono px-2.5 py-0.5 rounded-md border border-[#2e2a25] group-hover:border-[#da684a]/30 transition-colors">
             <Star className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" />
             <span>{repo.stars}</span>
           </div>
@@ -71,7 +71,7 @@ export const OpenSourceRepoCard: React.FC<OpenSourceRepoCardProps> = ({ repo }) 
         {/* Repository Title */}
         <Link to={`/repo/${repo.id}`} className="block group-hover:text-[#da684a] transition-colors">
           <h3 className="text-base sm:text-lg font-bold text-[#f4efe6] leading-snug tracking-tight flex items-start justify-between gap-2 font-sans">
-            <span className="break-words flex items-center gap-2">
+            <span className="break-words line-clamp-2 flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-[#da684a] shrink-0 mt-0.5" />
               <span>{repo.name}</span>
             </span>
@@ -85,10 +85,10 @@ export const OpenSourceRepoCard: React.FC<OpenSourceRepoCardProps> = ({ repo }) 
         </p>
 
         {/* Minimal Tech Stack & Info */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-[10px] font-mono text-[#9e988f]">
-          <span>• {repo.language}</span>
-          <span>• {repo.license}</span>
-          <span>• {repo.ideasToBuild.length} Startup Ideas</span>
+        <div className="flex items-center gap-1.5 pt-1 text-[10px] font-mono text-[#9e988f] whitespace-nowrap overflow-hidden text-ellipsis">
+          <span className="truncate">• {repo.language}</span>
+          <span className="shrink-0">• {repo.license}</span>
+          <span className="shrink-0">• {repo.ideasToBuild.length} Startup Ideas</span>
         </div>
 
         {/* Minimal Metrics Line */}
@@ -134,7 +134,7 @@ export const OpenSourceRepoCard: React.FC<OpenSourceRepoCardProps> = ({ repo }) 
 
         <Link
           to={`/repo/${repo.id}`}
-          className="btn-gradient-pill py-2 px-4 text-xs font-semibold flex items-center gap-1"
+          className="btn-gradient-pill py-2 px-4 text-xs font-semibold flex items-center gap-1 hover:shadow-md hover:shadow-[#da684a]/25 hover:scale-[1.02] transition-all duration-200"
         >
           <span>Explore Ideas</span>
         </Link>

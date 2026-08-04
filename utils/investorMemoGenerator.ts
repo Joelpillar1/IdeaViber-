@@ -60,7 +60,7 @@ CATEGORY:             ${idea.category}
 PLATFORMS:            ${idea.platforms?.join(', ') || 'Web / Mobile'}
 DATE OF DOSSIER:      ${dateStr}
 BLUEPRINT SCORE:      ${idea.vibeScore?.score || 95}% (${idea.vibeScore?.level || 'Ultra Vibeable'})
-TARGET MVP MRR:       ${idea.estimatedMRR.replace(/EST/gi, 'Potential')}
+TARGET MVP MRR:       ${idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}
 BUILD TIME TO MVP:    ${idea.timeToMVP} (${idea.validationData?.deploymentTimeMinutes || 15} mins setup)
 
 --------------------------------------------------------------------------------
