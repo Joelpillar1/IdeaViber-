@@ -110,7 +110,7 @@ const IdeaCard: React.FC<IdeaCardProps> = ({ idea }) => {
         {/* Minimal Metrics Line */}
         <div className="pt-3 border-t border-[#2e2a25] grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
-            <span className="text-[10px] text-[#9e988f] block uppercase tracking-wider">Potential</span>
+            <span className="text-[10px] text-[#9e988f] block uppercase tracking-wider">Potential Revenue</span>
             <span className="font-bold text-[#f4efe6] text-xs">{idea.estimatedMRR.replace(/EST|Potential/gi, '').trim()}</span>
           </div>
           <div className="text-right">
